@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音韵 · 江城日常</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#f8f5f0;
+    --ink:#141b22;
+    --ink-soft:#4c5763;
+    --night:#0e1a29;
+    --night-2:#132539;
+    --river:#3c6c8c;
+    --sun:#c9744a;
+    --sun-light:#e8b48c;
+    --line:rgba(20,27,34,.12);
+    --serif:"Noto Serif SC","Songti SC","Source Han Serif SC",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);color:var(--ink);font-family:var(--sans);
+    font-weight:400;line-height:1.85;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,video{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- 顶部进度条 ---------- */
+  #bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--sun),var(--sun-light));z-index:999;transition:width .1s linear}
+
+  /* ---------- 导航 ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:90;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 5vw;font-size:13px;letter-spacing:.14em;
+    color:#fff;transition:background .4s ease,color .4s ease,padding .4s ease;
+  }
+  nav.solid{background:rgba(248,245,240,.92);backdrop-filter:blur(14px);color:var(--ink);border-bottom:1px solid var(--line);padding:12px 5vw}
+  nav .brand{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.28em}
+  nav ul{display:flex;gap:26px;list-style:none}
+  nav ul a{position:relative;padding-bottom:2px;opacity:.86}
+  nav ul a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:currentColor;transition:width .3s}
+  nav ul a:hover::after{width:100%}
+  @media(max-width:720px){nav ul{gap:14px;font-size:11px;letter-spacing:.06em}nav .brand{letter-spacing:.16em}}
+
+  /* ---------- 首屏 ---------- */
+  header{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--night)}
+  header video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+  header .veil{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,20,34,.72) 0%,rgba(10,20,34,.28) 42%,rgba(10,20,34,.92) 100%);
+  }
+  .hero-inner{position:relative;z-index:2;padding:0 5vw 9vh;color:#fff;max-width:1120px;margin:0 auto;width:100%}
+  .kicker{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--sun-light);margin-bottom:22px}
+  h1{font-family:var(--serif);font-weight:900;font-size:clamp(46px,9vw,104px);line-height:1.02;letter-spacing:.04em}
+  h1 em{font-style:normal;color:var(--sun-light)}
+  .hero-sub{margin-top:22px;font-size:clamp(15px,1.6vw,19px);color:rgba(255,255,255,.82);max-width:36em;font-weight:300}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .tag{border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:7px 16px;font-size:12px;letter-spacing:.1em;color:rgba(255,255,255,.86)}
+  .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:64px;padding-top:26px;border-top:1px solid rgba(255,255,255,.16);font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.6)}
+  .scroll-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sun-light);margin-right:10px;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+
+  /* ---------- 通用区块 ---------- */
+  section{padding:clamp(70px,10vh,130px) 5vw}
+  .wrap{max-width:1120px;margin:0 auto}
+  .label{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.34em;color:var(--ink-soft);margin-bottom:30px}
+  .label::before{content:"";width:40px;height:1px;background:var(--sun)}
+  h2{font-family:var(--serif);font-weight:700;font-size:clamp(27px,3.6vw,44px);line-height:1.28;letter-spacing:.02em}
+  .lead{font-size:clamp(15px,1.5vw,17px);color:var(--ink-soft);font-weight:300;max-width:44em;margin-top:18px}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- 关于我 ---------- */
+  .about{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,80px);align-items:center}
+  @media(max-width:860px){.about{grid-template-columns:1fr}}
+  .about p{color:var(--ink-soft);font-weight:300;font-size:15.5px;margin-top:16px}
+  .about p strong{color:var(--ink);font-weight:500}
+  .about-figure{position:relative}
+  .about-figure img{width:100%;height:clamp(320px,46vh,520px);object-fit:cover;border-radius:2px}
+  .about-figure .cap{margin-top:12px;font-size:12px;color:var(--ink-soft);letter-spacing:.08em}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;border-top:1px solid var(--line);padding-top:26px}
+  .stats div span{display:block;font-family:var(--serif);font-size:clamp(24px,3vw,34px);font-weight:700;color:var(--sun)}
+  .stats div small{font-size:12px;color:var(--ink-soft);letter-spacing:.1em}
+
+  /* ---------- 工作（深色） ---------- */
+  .night-sec{background:var(--night);color:#f3efe7;position:relative;overflow:hidden}
+  .night-sec .label{color:rgba(243,239,231,.55)}
+  .night-sec .lead{color:rgba(243,239,231,.66)}
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+  @media(max-width:860px){.work-grid{grid-template-columns:1fr}}
+  .work-card{
+    border:1px solid rgba(243,239,231,.16);border-radius:3px;padding:30px 26px 34px;
+    background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,0));
+    transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .5s,background .5s;
+  }
+  .work-card:hover{transform:translateY(-6px);border-color:rgba(201,116,74,.7);background:linear-gradient(160deg,rgba(201,116,74,.12),rgba(255,255,255,0))}
+  .work-card .no{font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--sun)}
+  .work-card h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:14px 0 12px;letter-spacing:.04em}
+  .work-card p{font-size:14px;line-height:1.85;color:rgba(243,239,231,.68);font-weight:300}
+  .work-card ul{margin-top:16px;list-style:none;font-size:13px;color:rgba(243,239,231,.55)}
+  .work-card ul li{padding-left:14px;position:relative;margin-bottom:6px}
+  .work-card ul li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--sun)}
+  .work-strip{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,60px);margin-top:70px;align-items:center}
+  @media(max-width:860px){.work-strip{grid-template-columns:1fr}}
+  .work-strip img{width:100%;height:clamp(260px,38vh,420px);object-fit:cover;border-radius:2px;filter:saturate(.86)}
+
+  /* ---------- 学习时间线 ---------- */
+  .timeline{margin-top:56px;border-left:1px solid var(--line);padding-left:clamp(22px,4vw,44px)}
+  .tl-item{position:relative;padding-bottom:44px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:calc(-1 * clamp(22px,4vw,44px) - 4px);top:9px;width:7px;height:7px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px var(--paper)}
+  .tl-year{font-size:12px;letter-spacing:.24em;color:var(--sun)}
+  .tl-item h4{font-family:var(--serif);font-size:20px;font-weight:600;margin:8px 0 6px}
+  .tl-item p{font-size:14.5px;color:var(--ink-soft);font-weight:300;max-width:40em}
+  .pass{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+  @media(max-width:720px){.pass{grid-template-columns:1fr}}
+  .pass div{border:1px solid var(--line);border-radius:3px;padding:22px 20px;background:#fff}
+  .pass b{display:block;font-family:var(--serif);font-size:30px;color:var(--river);line-height:1}
+  .pass span{font-size:13px;color:var(--ink-soft);letter-spacing:.06em;display:block;margin-top:10px}
+
+  /* ---------- 生活 ---------- */
+  .life-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+  @media(max-width:900px){.life-grid{grid-template-columns:1fr}}
+  .life-card{background:#fff;border:1px solid var(--line);border-radius:3px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+  .life-card:hover{transform:translateY(-5px);box-shadow:0 24px 50px -30px rgba(20,27,34,.5)}
+  .life-card img{width:100%;height:240px;object-fit:cover}
+  .life-card .body{padding:24px 24px 28px}
+  .life-card h3{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:10px}
+  .life-card p{font-size:14px;color:var(--ink-soft);font-weight:300}
+
+  /* ---------- 视频区 ---------- */
+  .film{background:var(--night-2);color:#f3efe7;padding-bottom:clamp(60px,8vh,100px)}
+  .film .label{color:rgba(243,239,231,.55)}
+  .film-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:20px;margin-top:48px}
+  @media(max-width:900px){.film-grid{grid-template-columns:1fr}}
+  .player{position:relative;border-radius:3px;overflow:hidden;background:#000}
+  .player video{width:100%;height:100%;object-fit:cover;display:block}
+  .player.wide video{aspect-ratio:16/9}
+  .player.tall video{aspect-ratio:4/3}
+  .player .tagline{
+    position:absolute;left:18px;bottom:16px;font-size:12px;letter-spacing:.16em;
+    color:rgba(255,255,255,.8);background:rgba(0,0,0,.36);padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)
+  }
+  .film-note{font-size:13px;color:rgba(243,239,231,.5);margin-top:18px;letter-spacing:.06em}
+
+  /* ---------- 结尾 ---------- */
+  .closing{text-align:center;padding:clamp(80px,12vh,150px) 5vw}
+  .closing h2{font-size:clamp(24px,3.4vw,40px)}
+  .closing p{margin:22px auto 0;max-width:32em;color:var(--ink-soft);font-weight:300;font-size:15px}
+  .sign{font-family:var(--serif);font-size:13px;letter-spacing:.4em;color:var(--sun);margin-top:40px}
+  footer{background:var(--night);color:rgba(243,239,231,.5);font-size:12px;letter-spacing:.14em;text-align:center;padding:34px 5vw}
+  footer span{color:rgba(243,239,231,.78)}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<nav id="nav">
+  <div class="brand">音韵</div>
+  <ul>
+    <li><a href="#about">关于</a></li>
+    <li><a href="#work">工作</a></li>
+    <li><a href="#study">学习</a></li>
+    <li><a href="#life">生活</a></li>
+    <li><a href="#film">镜头</a></li>
+  </ul>
+</nav>
+
+<!-- ===== 首屏 ===== -->
+<header>
+  <video src="hero-wuhan.mp4" poster="hero-wuhan.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <div class="veil"></div>
+  <div class="hero-inner">
+    <div class="kicker">Wuhan · 江城日常</div>
+    <h1>音韵<em>。</em></h1>
+    <p class="hero-sub">在机关的非税收入管理岗位上做政策口径与政务文稿；下班之后骑车穿过江城的街，练一会儿瑜伽，陪一只叫特斯拉的狗。慢热、内向，但喜欢把每件事都做得稳当。</p>
+    <div class="hero-tags">
+      <span class="tag">非税收入管理</span>
+      <span class="tag">政务文稿</span>
+      <span class="tag">CFA 一级</span>
+      <span class="tag">瑜伽 · 普拉提</span>
+    </div>
+    <div class="hero-foot">
+      <span><i class="scroll-dot"></i>向下滚动，看看我的日常</span>
+      <span>1993 · 武汉</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 关于我 ===== -->
+<section id="about">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="label">关于我 / ABOUT</div>
+      <h2>一个把"标准"看得比较重的<br>武汉人。</h2>
+      <p>我生在 1993 年，长期住在武汉。职业是<strong>机关非税收入科的工作人员</strong>，日常打交道的是财税政策、解答口径、政务文稿和活动问卷——听起来枯燥，其实每一句表述都要经得起对照，久了就养成了先找依据、再动笔的习惯。</p>
+      <p>学历这条线走得不算顺：<strong>自考本科</strong>起步，后来读了管理类硕士。正因为不是一路保送到终点，我对自己能"再学一次"这件事比较有底气。</p>
+      <p>性格内向，陌生场合容易紧，熟了就话多。所以我的生活半径不算大：单位、瑜伽垫、自行车、家里的狗，这几样就够撑起一年四季。</p>
+      <div class="stats">
+        <div><span>1993</span><small>出生年份</small></div>
+        <div><span>3</span><small>一次通过的考试</small></div>
+        <div><span>1</span><small>只狗叫特斯拉</small></div>
+      </div>
+    </div>
+    <figure class="about-figure reveal">
+      <img src="notebook.jpg" alt="笔记本与钢笔">
+      <figcaption class="cap">习惯先手写一版，再敲进电脑里。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== 工作 ===== -->
+<section id="work" class="night-sec">
+  <div class="wrap">
+    <div class="label reveal">工作 / WORK</div>
+    <h2 class="reveal">政策口径、政务文稿、活动问卷——<br>三件看起来很"稳"的事。</h2>
+    <p class="lead reveal">非税收入科的工作，一头连着政策文件，一头连着来问的纳税人和缴费人。中间那一层翻译，靠的是把内部口径和外部依据一条条对上。</p>
+
+    <div class="work-grid">
+      <article class="work-card reveal">
+        <div class="no">01</div>
+        <h3>政策咨询与口径</h3>
+        <p>回答缴费人咨询时，先确认内部口径能不能在外部文件里找到完全对应的依据，避免"解释得像、其实偏了一点"。</p>
+        <ul>
+          <li>税费政策梳理与对照</li>
+          <li>残保金等业务的宣讲材料</li>
+          <li>申报节点与信用风险的提示</li>
+        </ul>
+      </article>
+      <article class="work-card reveal">
+        <div class="no">02</div>
+        <h3>政务文稿</h3>
+        <p>年度总结、课题选题、纪检廉政类材料，格式要合规范，数字要留原样，表述要和往年不一样。</p>
+        <ul>
+          <li>年度总结：金额、比例、户数一项不丢</li>
+          <li>课题选题：一句话讲清为什么做</li>
+          <li>整改材料：问题、措施、成效分开写</li>
+        </ul>
+      </article>
+      <article class="work-card reveal">
+        <div class="no">03</div>
+        <h3>活动与问卷</h3>
+        <p>面向讲座、培训的活动问卷设计与回收，题目要能直接落到时间段、区域、岗位这些可分析的维度上。</p>
+        <ul>
+          <li>问卷结构设计</li>
+          <li>讲座配套资料整理</li>
+          <li>结果回收与简单统计</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="work-strip">
+      <img class="reveal" src="docs.jpg" alt="堆叠的文件资料">
+      <div class="reveal">
+        <h2 style="font-size:clamp(22px,2.6vw,30px)">写材料这件事，<br>最后比的是耐心。</h2>
+        <p class="lead">一份总结里，金额、比例、户数、年份都不能动；能动的只有表述。改到第五稿的时候，往往只剩下几个词要不要换的差别——但就是这几个词，决定了材料像不像今年写的。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 学习 ===== -->
+<section id="study">
+  <div class="wrap">
+    <div class="label reveal">学习 / STUDY</div>
+    <h2 class="reveal">从自考本科，到三次"一次过"。</h2>
+    <p class="lead reveal">我不是那种能靠天赋蒙过去的人，能拿出来的只有一件事：把复习计划排到每天，然后照着走。</p>
+
+    <div class="pass">
+      <div class="reveal"><b>01</b><span>CFA 一级 · 一次通过</span></div>
+      <div class="reveal"><b>02</b><span>考研 · 一次上岸</span></div>
+      <div class="reveal"><b>03</b><span>考公 · 一次通过</span></div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-year">起 点</div>
+        <h4>自考本科</h4>
+        <p>没有全日制学历的起跑线，就自己一科一科考完。这一段经历教会我的，大概是把大目标拆成一门一门小考试的能力。</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">进 阶</div>
+        <h4>管理类硕士</h4>
+        <p>工作之后再读书，时间是最紧的资源。白天在单位，晚上在书桌前，那几年几乎没有周末。</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-year">现 在</div>
+        <h4>把学习变成习惯，而不是任务</h4>
+        <p>CFA 一级、考研、考公都是第一次就过。现在更多是业务学习：新的税费政策、新的公告、新的操作口径，边做边记。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 生活 ===== -->
+<section id="life">
+  <div class="wrap">
+    <div class="label reveal">生活 / LIFE</div>
+    <h2 class="reveal">单位、瑜伽垫、自行车、狗。</h2>
+    <p class="lead reveal">我的生活半径不大，但每一样都挺认真：骑车通勤算是每天固定的运动，瑜伽和普拉提是这两年新加的功课，剩下的时间给狗。</p>
+
+    <div class="life-grid">
+      <article class="life-card reveal">
+        <img src="cycling.jpg" alt="城市骑行通勤">
+        <div class="body">
+          <h3>骑车上班</h3>
+          <p>每天骑车吹着冷风去上班，冬天最难。但这段路是我一天里少有的、不用跟任何人说话的十五分钟。</p>
+        </div>
+      </article>
+      <article class="life-card reveal">
+        <img src="yoga-group.jpg" alt="瑜伽普拉提练习">
+        <div class="body">
+          <h3>瑜伽与普拉提</h3>
+          <p>髋部和大腿后侧一直很紧，所以每天摸脚、拉腘绳肌。也在认真了解教培这条路，想知道能不能把它做深一点。</p>
+        </div>
+      </article>
+      <article class="life-card reveal">
+        <img src="dog.jpg" alt="金毛犬在阳台上休息">
+        <div class="body">
+          <h3>特斯拉</h3>
+          <p>我养的狗。名字听起来很科技，实际上一天到晚只想趴在垫子上晒太阳。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 镜头 ===== -->
+<section id="film" class="night-sec film">
+  <div class="wrap">
+    <div class="label reveal">镜头 / FILM</div>
+    <h2 class="reveal">两段短片：江城的夜色，<br>和我的日常。</h2>
+    <p class="lead reveal">画面素材取自武汉城市与日常生活的真实影像，剪成了两段十来秒的小片，看个气氛。</p>
+
+    <div class="film-grid">
+      <div class="player wide reveal">
+        <video src="hero-wuhan.mp4" poster="wuhan-aerial.jpg" muted loop playsinline controls preload="metadata"></video>
+        <span class="tagline">江城 · 暮色</span>
+      </div>
+      <div class="player tall reveal">
+        <video src="life.mp4" poster="donghu.jpg" muted loop playsinline controls preload="metadata"></video>
+        <span class="tagline">日常 · 绿道 / 垫子 / 狗</span>
+      </div>
+    </div>
+    <p class="film-note">影像来自公开的真实素材，非本人拍摄。</p>
+  </div>
+</section>
+
+<!-- ===== 结尾 ===== -->
+<section class="closing">
+  <div class="wrap">
+    <div class="label reveal" style="justify-content:center">写在最后</div>
+    <h2 class="reveal">不着急，一件一件来。</h2>
+    <p class="reveal">这些年学会的最有用的一件事，是允许自己慢。考试可以再考一次，材料可以再改一稿，身体可以一点点拉开。稳住，比快重要。</p>
+    <div class="sign reveal">音 韵 · 二〇二六</div>
+  </div>
+</section>
+
+<footer>
+  <span>音韵</span> · 个人主页 · 武汉
+</footer>
+
+<script>
+  // 滚动进度
+  var bar = document.getElementById('bar');
+  var nav = document.getElementById('nav');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    if(window.scrollY > window.innerHeight * 0.7){ nav.classList.add('solid'); }
+    else { nav.classList.remove('solid'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // 元素渐入
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el, i){
+    el.style.transitionDelay = (Math.min(i % 3, 2) * 90) + 'ms';
+    io.observe(el);
+  });
+
+  // 进入镜头区时尝试自动播放，离开则暂停，省点流量
+  var vids = document.querySelectorAll('#film video');
+  var vio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var v = e.target;
+      if(e.isIntersecting){
+        var p = v.play(); if(p && p.catch){ p.catch(function(){}); }
+      } else { v.pause(); }
+    });
+  }, {threshold:0.35});
+  vids.forEach(function(v){ vio.observe(v); });
+</script>
+</body>
+</html>
