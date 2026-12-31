@@ -166,7 +166,7 @@
   .lines li::before{content:"";position:absolute;left:0;top:1.55em;width:8px;height:1px;background:var(--sun)}
 
   /* ---------- 学习（气泡图） ---------- */
-  .skill-map{position:relative;height:clamp(470px,42vw,556px);margin-top:clamp(20px,2.2vw,34px)}
+  .skill-map{position:relative;height:clamp(560px,50vw,660px);margin-top:clamp(20px,2.2vw,34px)}
   .skill-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
   .skill-lines path{fill:none;stroke-linecap:round;stroke-linejoin:round}
   .skill-lines path.ribbon{stroke:rgba(20,27,34,.42);stroke-width:2.4}
@@ -222,12 +222,13 @@
     font-size:13.5px;font-weight:300;color:var(--ink-soft);line-height:1.9;max-width:46em}
 
   @media(max-width:900px){
-    .skill-map{height:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:36px 14px;margin-top:36px}
-    .skill-lines{display:none}
+    .skill-map{height:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:26px 6px;margin-top:40px;padding-bottom:10px}
     .skill-node{position:relative;left:0!important;top:0!important;transform:none;animation:none;width:auto}
-    .skill-node .disc{--s:140px !important;margin:0 auto}
+    .skill-node:nth-child(even){margin-top:42px}
+    .skill-node:nth-child(4n+3){margin-top:10px}
+    .skill-node .disc{--s:min(38vw,132px) !important;margin:0 auto}
     .skill-node .cap{max-width:none}
-    .skill-node .cap em{position:static;transform:none;width:auto;max-width:none;opacity:1;font-size:11px;color:rgba(20,27,34,.45);margin-top:5px;padding:0;background:none;border:0;box-shadow:none}
+    .skill-node .cap em{position:static;transform:none;width:auto;max-width:none;opacity:1;font-size:11px;color:rgba(20,27,34,.45);margin-top:5px;padding:0;background:none;border:0;box-shadow:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   }
   @media(prefers-reduced-motion:reduce){
     .skill-node,.skill-lines path{animation:none}
@@ -537,7 +538,7 @@
     <p class="lead reveal">兴趣一直很杂，学东西没什么主线：喜欢什么就先动手。下面这些是一路长出来的枝，还在往上加。</p>
 
     <div class="skill-map" id="skillMap"><svg class="skill-lines" aria-hidden="true"></svg></div>
-    <p class="study-side"><span><i>·</i> 每个气泡是一件事，点上去会亮起来</span><span><i>·</i> 气泡是树上结的果子，摘一颗看看</span></p>
+    <p class="study-side"><span><i>·</i> 技能树上结了好多果子，摘一颗看看吧（手动点亮）</span></p>
     <p class="study-note">AI 这两三年把太多事情变得又快又真，我反而更想活得有人味一点。碳基生物能赢过硅基生物的地方，大概不是脑子，是身体——所以这副皮囊，大家都得保养好、练结实，以后才真的帮得上别人。</p>
   </div>
 </section>
@@ -874,17 +875,21 @@
 
     var SKILLS = [
       {name:'滑雪', time:'初次接触 2014', note:'2024 冬在乌鲁木齐丝绸之路欢乐谷，全长 3500 米，山顶 2500 米',
-       img:'skill-ski-bluehour.jpg', x:14, y:78, s:120, dur:'13s', delay:'0s'},
+       img:'skill-ski-bluehour.jpg', x:13, y:83, s:114, dur:'13s', delay:'0s'},
       {name:'游泳', time:'2016 · 自学', note:'在游泳池里泡了一个星期，看别人游就会了',
-       img:'skill-swim-clean.jpg', x:47, y:80, s:112, dur:'11s', delay:'-2s'},
+       img:'skill-swim-clean.jpg', x:47, y:88, s:106, dur:'11s', delay:'-2s'},
       {name:'网球', time:'断断续续', note:'一直断断续续地练，到现在还只能勉强对拉',
-       img:'skill-tennis.jpg', x:86, y:78, s:120, dur:'12.5s', delay:'-4s'},
+       img:'skill-tennis.jpg', x:84, y:77, s:114, dur:'12.5s', delay:'-4s'},
       {name:'瑜伽 · 普拉提', time:'2020 — 现在', note:'瑜伽练了四年，中间停了一段；现在改练普拉提，正在备考 PMA 教练',
-       img:'skill-yoga.jpg', x:25, y:50, s:128, dur:'10.5s', delay:'-1.5s'},
+       img:'skill-yoga.jpg', x:15, y:46, s:120, dur:'10.5s', delay:'-1.5s'},
       {name:'动物医学', time:'自考本科 · 备考中', note:'想更好地照顾特斯拉，也想知道小动物到底哪里不舒服',
-       img:'skill-dog.jpg', x:67, y:50, s:128, dur:'12s', delay:'-3s'},
+       img:'skill-dog.jpg', x:50, y:56, s:120, dur:'12s', delay:'-3s'},
+      {name:'画画', time:'一直在画', note:'从小就画，纸和笔最省事的那种爱好',
+       ph:'画画', x:87, y:44, s:104, dur:'11.5s', delay:'-2.6s'},
+      {name:'烹饪', time:'想起来就做', note:'照着菜谱做，做完再改，改到自己觉得好吃为止',
+       ph:'烹饪', x:62, y:24, s:104, dur:'10s', delay:'-4.2s'},
       {name:'金融和英语', time:'CFA 二级 · 上外研究生', note:'2021 通过 CFA 二级，2023 考上上海外国语大学研究生',
-       img:'skill-exam.jpg', x:52, y:22, s:118, dur:'9.5s', delay:'-5s'}
+       img:'skill-exam.jpg', x:22, y:16, s:112, dur:'9.5s', delay:'-5s'}
     ];
 
     SKILLS.forEach(function(k, i){
@@ -955,7 +960,6 @@
     }
 
     function draw(){
-      if(window.innerWidth <= 900) return;
       var box = map.getBoundingClientRect();
       var W = box.width, H = box.height;
       svg.setAttribute('viewBox','0 0 '+W+' '+H);
