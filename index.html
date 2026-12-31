@@ -47,6 +47,7 @@
   }
   nav.solid{background:rgba(248,245,240,.92);backdrop-filter:blur(14px);color:var(--ink);border-bottom:1px solid var(--line);padding:12px 5vw}
   nav .brand{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.28em}
+  nav .brand-bunny{height:28px;width:auto;display:inline-block;vertical-align:-8px;margin-left:6px}
   nav ul{display:flex;gap:26px;list-style:none}
   nav ul a{position:relative;padding-bottom:2px;opacity:.86}
   nav ul a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:currentColor;transition:width .3s}
@@ -429,10 +430,12 @@
   section{position:relative;isolation:isolate}
   section>.wrap{position:relative;z-index:2}
   section{overflow:hidden}
-  .doodle{position:absolute;z-index:0;pointer-events:none;width:clamp(300px,50vw,700px)}
-  .sec-cobalt .doodle{opacity:.45}
-  @media(max-width:900px){.doodle{width:min(78vw,420px);opacity:.6}
-    .sec-cobalt .doodle{opacity:.22}}
+  .doodle{position:absolute;z-index:0;pointer-events:none;width:clamp(250px,34vw,480px);opacity:.12}
+  .sec-cobalt .doodle{opacity:.24;filter:invert(1)}
+  #travel .doodle,#credits .doodle{opacity:.34;filter:invert(1)}
+  @media(max-width:900px){.doodle{width:min(78vw,420px);opacity:.16}
+    .sec-cobalt .doodle{opacity:.3;filter:invert(1)}
+    #travel .doodle,#credits .doodle{opacity:.42;filter:invert(1)}}
 
   /* 手机端：关于我 — 标题、照片、再正文；去掉 Base/Language 等四栏 */
   @media(max-width:900px){
@@ -499,7 +502,7 @@
 <div id="bar"></div>
 
 <nav id="nav">
-  <div class="brand">宾基</div>
+  <div class="brand">宾基<img class="brand-bunny" src="bunny.png" alt=""></div>
   <ul>
     <li><a href="#about">关于</a></li>
     <li><a href="#study">技能</a></li>
@@ -605,12 +608,12 @@
       <figcaption class="cap">巴黎 · 荣军院广场，阳光正好。</figcaption>
     </figure>
     <div class="reveal">
-      <h2>我希望遇见<br>这世界上的另一个我。</h2>
+      <h2>我希望遇见，<br>这世界上的另一个我。</h2>
       <p class="lead">我们一拍即合，情绪充沛，真诚勇敢，就像草原上的野狗，到处撒欢。</p>
       <ul class="expect-list">
         <li>有相似的品味和爱好。</li>
         <li>视我为偶像的同时，我也是你最狂热的粉丝。</li>
-        <li>老天爷求你了，能不能在冬天结束之前，让我遇到你。</li>
+        <li>老天爷求你了，能不能在冬天结束之前让我遇到。</li>
       </ul>
     </div>
    </div>
