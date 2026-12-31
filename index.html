@@ -432,10 +432,14 @@
   section{overflow:hidden}
   .doodle{position:absolute;z-index:0;pointer-events:none;width:clamp(250px,34vw,480px);opacity:.12}
   .sec-cobalt .doodle{opacity:.24;filter:invert(1)}
+  #expect .doodle{width:clamp(160px,17vw,252px);opacity:.11}
+  #about .doodle{width:clamp(140px,15vw,215px);opacity:.09}
   #travel .doodle,#credits .doodle{opacity:.34;filter:invert(1)}
   @media(max-width:900px){.doodle{width:min(78vw,420px);opacity:.16}
     .sec-cobalt .doodle{opacity:.3;filter:invert(1)}
-    #travel .doodle,#credits .doodle{opacity:.42;filter:invert(1)}}
+    #travel .doodle,#credits .doodle{opacity:.42;filter:invert(1)}
+    #expect .doodle{top:auto;bottom:3%;right:-2%;width:118px;opacity:.13}
+    #about .doodle{top:auto;bottom:2%;left:-3%;width:112px;opacity:.12}}
 
   /* 手机端：关于我 — 标题、照片、再正文；去掉 Base/Language 等四栏 */
   @media(max-width:900px){
@@ -515,7 +519,7 @@
 
 <!-- ===== 关于我 ===== -->
 <section id="about" class="sec-about">
-  <img class="doodle" src="d-together.png" alt="" aria-hidden="true" style="left:1.5%;bottom:1%;transform:rotate(-11deg)">
+  <img class="doodle" src="d-together.png" alt="" aria-hidden="true" style="left:40%;top:40%;transform:rotate(-6deg)">
   <div class="wrap">
     <div class="about4">
       <div class="col-a reveal">
@@ -599,7 +603,7 @@
 
 <!-- ===== 期待 ===== -->
 <section id="expect">
-  <img class="doodle" src="d-hug.png" alt="" aria-hidden="true" style="right:0.5%;top:6%;transform:rotate(8deg)">
+  <img class="doodle" src="d-hug.png" alt="" aria-hidden="true" style="right:1.5%;top:12%;transform:rotate(8deg)">
   <div class="wrap">
     <div class="label reveal">期待 / TOGETHER</div>
    <div class="expect-inner">
