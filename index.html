@@ -509,7 +509,7 @@
         <h2 class="hello">Hi, I'm <em>Binky</em><span class="hello-cn">宾基<span class="hdot">。</span></span><span class="hello-greet">很高兴认识你。</span></h2>
         <div class="hello-rule"><i></i></div>
         <ul class="lines">
-          <li>Call me Binky. I've used it since primary school — it comes from Harry Potter and the Prisoner of Azkaban: Lavender's rabbit was called Binky.</li>
+          <li>叫我宾基。昵称从小学用到现在——取自《哈利·波特与阿兹卡班的囚徒》里拉文德那只兔子，它叫 Binky。</li>
           <li>武汉，局机关工作，上外研究生。</li>
           <li>语言爱好者，正在学习英、德、日语。</li>
           <li>爱好绘画、唱歌、普拉提，滑雪、网球与游泳。</li>
@@ -883,11 +883,11 @@
        img:'skill-tennis.jpg', x:84, y:77, s:114, dur:'12.5s', delay:'-4s'},
       {name:'瑜伽 · 普拉提', time:'2020 — 现在', note:'瑜伽练了四年，中间停了一段；现在改练普拉提，正在备考 PMA 教练',
        img:'skill-yoga.jpg', x:15, y:46, s:120, dur:'10.5s', delay:'-1.5s'},
-      {name:'动物医学', time:'自考本科 · 备考中', note:'想更好地照顾特斯拉，也想知道小动物到底哪里不舒服',
+      {name:'动物医学', time:'想考执业兽医', note:'小动物不会说话，我想知道它们哪里不舒服。',
        img:'skill-dog.jpg', x:50, y:56, s:120, dur:'12s', delay:'-3s'},
-      {name:'画画', time:'美术委员', note:'从小就画，一路当美术委员；这张油画是照着自己的猫画的',
+      {name:'画画', time:'一路美术委员兼文娱委员', note:'从小就画，一路当美术委员和文娱委员；这张油画是照着自己的猫画的',
        img:'skill-paint.jpg', x:87, y:44, s:104, dur:'11.5s', delay:'-2.6s'},
-      {name:'烘焙 · 烹饪', time:'会吃也会做', note:'烘焙和烹饪都自己来，可颂是照着方子一遍遍试出来的',
+      {name:'烘焙', time:'很简单，水多了加面，面多了加水', note:'烘焙很简单：水多了加面，面多了加水',
        img:'skill-bake.jpg', x:62, y:24, s:104, dur:'10s', delay:'-4.2s'},
       {name:'金融和英语', time:'CFA 二级 · 上外研究生', note:'2021 通过 CFA 二级，2023 考上上海外国语大学研究生',
        img:'skill-exam.jpg', x:22, y:16, s:112, dur:'9.5s', delay:'-5s'}
@@ -950,13 +950,27 @@
     }
 
     function starPath(cx, cy, r){
-      var p=[];
+      var pts=[];
       for(var i=0;i<10;i++){
-        var ang=-Math.PI/2 + i*Math.PI/5, rad=(i%2===0)? r : r*0.44;
-        p.push([cx+Math.cos(ang)*rad, cy+Math.sin(ang)*rad]);
+        var ang=-Math.PI/2 + i*Math.PI/5, rad=(i%2===0)? r*1.04 : r*0.62;
+        pts.push([cx+Math.cos(ang)*rad, cy+Math.sin(ang)*rad]);
       }
-      var d='M'+p[0][0].toFixed(1)+','+p[0][1].toFixed(1);
-      for(var k=1;k<p.length;k++) d+=' L'+p[k][0].toFixed(1)+','+p[k][1].toFixed(1);
+      var t=0.23, d='';
+      var rounds=[];
+      for(var i=0;i<10;i++){
+        var prev=pts[(i+9)%10], cur=pts[i], next=pts[(i+1)%10];
+        rounds.push({
+          a:[cur[0]+(prev[0]-cur[0])*t, cur[1]+(prev[1]-cur[1])*t],
+          b:[cur[0]+(next[0]-cur[0])*t, cur[1]+(next[1]-cur[1])*t],
+          c:cur
+        });
+      }
+      d='M'+rounds[0].a[0].toFixed(1)+','+rounds[0].a[1].toFixed(1);
+      for(var i=0;i<10;i++){
+        var q=rounds[i], nx=rounds[(i+1)%10];
+        d+=' Q'+q.c[0].toFixed(1)+','+q.c[1].toFixed(1)+' '+q.b[0].toFixed(1)+','+q.b[1].toFixed(1);
+        d+=' L'+nx.a[0].toFixed(1)+','+nx.a[1].toFixed(1);
+      }
       return d+' Z';
     }
 
