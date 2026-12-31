@@ -198,12 +198,16 @@
     color:rgba(20,27,34,.42);transition:color .45s ease}
   .skill-node .ph::after{content:"";position:absolute;inset:9px;border-radius:50%;border:1px dashed rgba(20,27,34,.16)}
   .skill-node .cap{margin-top:9px;max-width:220px;position:relative}
-  .skill-node .cap b{display:inline-block;font-family:var(--serif);font-size:13.5px;font-weight:600;color:#fbf8f0;letter-spacing:.03em;
-    background:var(--cobalt);padding:3px 10px;border-radius:2px;
-    box-shadow:0 0 0 3px var(--cobalt),0 0 16px 8px var(--cobalt)}
-  .skill-node .cap span{display:inline-block;margin-top:4px;font-size:10.5px;letter-spacing:.06em;color:rgba(243,241,234,.66);
-    background:var(--cobalt);padding:2px 8px;border-radius:2px;
-    box-shadow:0 0 0 3px var(--cobalt),0 0 14px 7px var(--cobalt)}
+  .skill-node .cap b{display:inline-block;position:relative;z-index:1;font-family:var(--serif);font-size:13.5px;font-weight:600;color:#fbf8f0;letter-spacing:.03em;
+    padding:3px 10px;background:none}
+  .skill-node .cap b::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:calc(100% + 52px);height:calc(100% + 26px);border-radius:50%;z-index:-1;
+    background:radial-gradient(closest-side,var(--cobalt) 0%,var(--cobalt) 56%,rgba(26,43,143,.7) 78%,rgba(26,43,143,0) 100%)}
+  .skill-node .cap span{display:inline-block;position:relative;z-index:1;margin-top:4px;font-size:10.5px;letter-spacing:.06em;color:rgba(243,241,234,.66);
+    padding:2px 8px;background:none}
+  .skill-node .cap span::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:calc(100% + 44px);height:calc(100% + 22px);border-radius:50%;z-index:-1;
+    background:radial-gradient(closest-side,var(--cobalt) 0%,var(--cobalt) 50%,rgba(26,43,143,.65) 76%,rgba(26,43,143,0) 100%)}
   .skill-node .cap em{position:absolute;top:100%;left:50%;transform:translate(-50%,-4px);display:block;
     width:max-content;max-width:15em;margin-top:8px;padding:9px 13px;font-style:normal;font-size:12.5px;font-weight:300;
     line-height:1.65;color:rgba(20,27,34,.62);background:rgba(248,245,240,.95);
@@ -515,9 +519,11 @@
 <script>
 (function(){
   if('scrollRestoration' in history){ history.scrollRestoration = 'manual'; }
-  function toTop(){ if(!location.hash || location.hash === '#about'){ window.scrollTo(0,0); } }
+  function toTop(){ window.scrollTo(0,0); }
   toTop();
   window.addEventListener('DOMContentLoaded', toTop);
+  setTimeout(toTop, 320);
+  setTimeout(toTop, 900);
   window.addEventListener('load', toTop);
   window.addEventListener('pageshow', function(e){ if(!e.persisted) toTop(); });
 })();
