@@ -62,7 +62,7 @@
   }
   .hero-inner{position:relative;z-index:2;padding:0 5vw 9vh;color:#fff;max-width:1120px;margin:0 auto;width:100%}
   .kicker{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--sun-light);margin-bottom:22px}
-  h1{font-family:var(--serif);font-weight:900;font-size:clamp(46px,9vw,104px);line-height:1.02;letter-spacing:.04em}
+  h1{font-family:var(--serif);font-weight:900;font-size:clamp(46px,9vw,104px);line-height:1.02;letter-spacing:.06em}
   h1 em{font-style:normal;color:var(--sun-light)}
   .hero-sub{margin-top:22px;font-size:clamp(15px,1.6vw,19px);color:rgba(255,255,255,.82);max-width:36em;font-weight:300}
   .hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
@@ -77,7 +77,7 @@
   .wrap{max-width:1120px;margin:0 auto}
   .label{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.34em;color:var(--ink-soft);margin-bottom:30px}
   .label::before{content:"";width:40px;height:1px;background:var(--sun)}
-  h2{font-family:var(--serif);font-weight:700;font-size:clamp(27px,3.6vw,44px);line-height:1.28;letter-spacing:.02em}
+  h2{font-family:var(--serif);font-weight:900;font-size:clamp(27px,3.6vw,44px);line-height:1.26;letter-spacing:.06em}
   .lead{font-family:var(--serif);font-size:clamp(14.5px,1.4vw,16.5px);color:var(--ink-soft);font-weight:300;max-width:42em;margin-top:20px;line-height:2.05;letter-spacing:.02em}
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
@@ -107,7 +107,7 @@
   }
   .work-card:hover{transform:translateY(-6px);border-color:rgba(201,116,74,.7);background:linear-gradient(160deg,rgba(201,116,74,.12),rgba(255,255,255,0))}
   .work-card .no{font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--sun)}
-  .work-card h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:14px 0 12px;letter-spacing:.04em}
+  .work-card h3{font-family:var(--serif);font-size:20px;font-weight:700;margin:14px 0 12px;letter-spacing:.04em}
   .work-card p{font-size:14px;line-height:1.85;color:rgba(243,239,231,.68);font-weight:300}
   .work-card ul{margin-top:16px;list-style:none;font-size:13px;color:rgba(243,239,231,.55)}
   .work-card ul li{padding-left:14px;position:relative;margin-bottom:6px}
@@ -122,7 +122,7 @@
   .tl-item:last-child{padding-bottom:0}
   .tl-item::before{content:"";position:absolute;left:calc(-1 * clamp(22px,4vw,44px) - 4px);top:9px;width:7px;height:7px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px var(--paper)}
   .tl-year{font-size:12px;letter-spacing:.24em;color:var(--sun)}
-  .tl-item h4{font-family:var(--serif);font-size:20px;font-weight:600;margin:8px 0 6px}
+  .tl-item h4{font-family:var(--serif);font-size:20px;font-weight:700;margin:8px 0 6px}
   .tl-item p{font-size:14.5px;color:var(--ink-soft);font-weight:300;max-width:40em}
   .pass{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
   @media(max-width:720px){.pass{grid-template-columns:1fr}}
@@ -137,7 +137,7 @@
   .life-card:hover{transform:translateY(-5px);box-shadow:0 24px 50px -30px rgba(20,27,34,.5)}
   .life-card img{width:100%;height:240px;object-fit:cover}
   .life-card .body{padding:24px 24px 28px}
-  .life-card h3{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:10px}
+  .life-card h3{font-family:var(--serif);font-size:19px;font-weight:700;margin-bottom:10px}
   .life-card p{font-size:14px;color:var(--ink-soft);font-weight:300}
 
   /* ---------- 视频区 ---------- */
@@ -741,7 +741,6 @@
     {n:'金昌', lon:102.188, lat:38.52},
     {n:'武威', lon:102.638, lat:37.928},
     {n:'兰州', lon:103.834, lat:36.061},
-    {n:'白银', lon:104.138, lat:36.545},
     {n:'台州', lon:121.421, lat:28.656},
     {n:'温州', lon:120.699, lat:27.994},
     {n:'洛阳', lon:112.454, lat:34.619},
@@ -768,9 +767,7 @@
     {n:'黄石', lon:115.0389, lat:30.1997},
     {n:'安庆', lon:117.0638, lat:30.5434},
     {n:'眉山', lon:103.8485, lat:30.0754},
-    {n:'通辽', lon:122.2436, lat:43.6536},
     {n:'东莞', lon:113.7518, lat:23.0207},
-    {n:'漯河', lon:114.0264, lat:33.5759},
     {n:'福州', lon:119.2965, lat:26.0745}
   ];
 
