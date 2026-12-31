@@ -208,13 +208,14 @@
     line-height:1.65;color:rgba(20,27,34,.62);background:rgba(248,245,240,.95);
     border:1px solid rgba(20,27,34,.07);box-shadow:0 12px 30px -18px rgba(20,27,34,.5);
     opacity:0;pointer-events:none;transition:opacity .4s ease .05s,transform .4s ease .05s}
-  .skill-node:hover .disc,.skill-node.active .disc{transform:translateY(-5px) scale(1.05);
+  .skill-node:hover .disc,.skill-node.active .disc{transform:scale(1.07);
     border-color:rgba(232,179,79,.9);box-shadow:0 30px 54px -26px rgba(232,179,79,.5)}
   .skill-node:hover .disc img,.skill-node.active .disc img{filter:none}
   .skill-node:hover .tint,.skill-node.active .tint{opacity:0}
   .skill-node:hover .ph,.skill-node.active .ph{color:rgba(232,179,79,.9)}
   .skill-node:hover .cap em,.skill-node.active .cap em{opacity:1;transform:translate(-50%,0)}
   @keyframes drift{0%,100%{margin-top:0}50%{margin-top:-10px}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
   .study-side{margin-top:clamp(30px,4vw,46px);display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;
     font-size:12px;letter-spacing:.12em;color:rgba(20,27,34,.4)}
@@ -224,7 +225,9 @@
 
   @media(max-width:900px){
     .skill-map{height:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:26px 6px;margin-top:40px;padding-bottom:10px}
-    .skill-node{position:relative;left:0!important;top:0!important;transform:none;animation:none;width:auto}
+    .skill-node{position:relative;left:0!important;top:0!important;transform:none;width:auto;
+      animation:floaty var(--dur,12s) ease-in-out infinite;animation-delay:var(--delay,0s)}
+    .skill-node:hover .disc,.skill-node.active .disc{transform:scale(1.07)}
     .skill-node:nth-child(even){margin-top:42px}
     .skill-node:nth-child(4n+3){margin-top:10px}
     .skill-node .disc{--s:min(38vw,132px) !important;margin:0 auto}
