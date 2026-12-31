@@ -383,6 +383,9 @@
   .logo{width:clamp(48px,5.4vw,62px);height:clamp(48px,5.4vw,62px);border-radius:23%;
     display:block;object-fit:cover;box-shadow:0 16px 30px -20px rgba(0,0,0,.9);
     transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .logo-item{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .logo-item figcaption{font-family:Georgia,serif;font-style:italic;font-size:11px;letter-spacing:.06em;color:rgba(236,231,223,.58);white-space:nowrap}
+
   .lg-word{font-family:var(--sans);font-weight:700;letter-spacing:0;font-size:clamp(13px,1.5vw,16px)}
   .lg-word.sm{font-size:clamp(10px,1.1vw,12px);letter-spacing:.02em}
   .lg-mt{background:#ffd100;color:#141414}
@@ -664,24 +667,24 @@
 
     <div class="logo-wall reveal">
       <div class="logo-row">
-        <img class="logo" src="lg-mt.png" alt="美团">
-        <img class="logo" src="lg-hm.png" alt="盒马">
-        <img class="logo" src="lg-xhs.png" alt="小红书">
+        <figure class="logo-item"><img class="logo" src="lg-mt.png" alt="美团"><figcaption>美团</figcaption></figure>
+        <figure class="logo-item"><img class="logo" src="lg-hm.png" alt="盒马"><figcaption>盒马</figcaption></figure>
+        <figure class="logo-item"><img class="logo" src="lg-xhs.png" alt="小红书"><figcaption>小红书</figcaption></figure>
       </div>
       <div class="logo-row">
-        <img class="logo" src="lg-bl.png" alt="哔哩哔哩">
-        <img class="logo" src="lg-duo.png" alt="多邻国">
-        <img class="logo" src="lg-my.png" alt="美颜相机">
+        <figure class="logo-item"><img class="logo" src="lg-bl.png" alt="哔哩哔哩"><figcaption>哔哩哔哩</figcaption></figure>
+        <figure class="logo-item"><img class="logo" src="lg-duo.png" alt="多邻国"><figcaption>多邻国</figcaption></figure>
+        <figure class="logo-item"><img class="logo" src="lg-my.png" alt="美颜相机"><figcaption>美颜相机</figcaption></figure>
       </div>
       <div class="logo-row">
-        <img class="logo" src="lg-db.png" alt="豆包">
-        <img class="logo" src="lg-gh.png" alt="GitHub">
-        <img class="logo" src="lg-gs.png" alt="Giscus">
+        <figure class="logo-item"><img class="logo" src="lg-db.png" alt="豆包"><figcaption>豆包</figcaption></figure>
+        <figure class="logo-item"><img class="logo" src="lg-gh.png" alt="GitHub"><figcaption>GitHub</figcaption></figure>
+        <figure class="logo-item"><img class="logo" src="lg-gs.png" alt="Giscus"><figcaption>Giscus</figcaption></figure>
       </div>
       <div class="logo-row">
-        <img class="logo" src="lg-cf.png" alt="Cloudflare">
-        <img class="logo" src="lg-ali.png" alt="阿里云">
-        <img class="logo" src="lg-fs.png" alt="飞书">
+        <figure class="logo-item"><img class="logo" src="lg-cf.png" alt="Cloudflare"><figcaption>Cloudflare</figcaption></figure>
+        <figure class="logo-item"><img class="logo" src="lg-ali.png" alt="阿里云"><figcaption>阿里云</figcaption></figure>
+        <figure class="logo-item"><img class="logo" src="lg-fs.png" alt="飞书"><figcaption>飞书</figcaption></figure>
       </div>
     </div>
 
