@@ -512,6 +512,16 @@
   #eumap .dot text.lg{font-size:18px}
   #eumap .dot:hover text,#eumap .dot.on text{opacity:1}
 </style>
+<script>
+(function(){
+  if('scrollRestoration' in history){ history.scrollRestoration = 'manual'; }
+  function toTop(){ if(!location.hash || location.hash === '#about'){ window.scrollTo(0,0); } }
+  toTop();
+  window.addEventListener('DOMContentLoaded', toTop);
+  window.addEventListener('load', toTop);
+  window.addEventListener('pageshow', function(e){ if(!e.persisted) toTop(); });
+})();
+</script>
 </head>
 <body>
 <div id="bar"></div>
